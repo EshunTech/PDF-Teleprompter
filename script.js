@@ -587,20 +587,23 @@ async function enterFullScreen() {
   fullScreenBtn.hidden = true;
   exitFullScreenBtn.hidden = false;
 
-  status.textContent = "Entering full screen...";
+  status.textContent = "Full screen reading mode.";
 
   try {
     if (document.documentElement.requestFullscreen) {
       await document.documentElement.requestFullscreen();
     }
   } catch (error) {
-    console.log("Using CSS full-screen mode instead:", error);
+    console.log("Using CSS full-screen mode:", error);
   }
-
-  status.textContent = "Full screen reading mode.";
 }
 
 async function exitFullScreen() {
+  document.body.classList.remove("fullscreen-reading");
+
+  exitFullScreenBtn.hidden = true;
+  fullScreenBtn.hidden = false;
+
   try {
     if (document.fullscreenElement && document.exitFullscreen) {
       await document.exitFullscreen();
@@ -608,11 +611,6 @@ async function exitFullScreen() {
   } catch (error) {
     console.log("Could not exit native full-screen:", error);
   }
-
-  document.body.classList.remove("fullscreen-reading");
-
-  fullScreenBtn.hidden = false;
-  exitFullScreenBtn.hidden = true;
 
   status.textContent = "Reading mode closed.";
 }
@@ -622,11 +620,11 @@ fullScreenBtn.addEventListener("click", enterFullScreen);
 exitFullScreenBtn.addEventListener("click", exitFullScreen);
 
 document.addEventListener("fullscreenchange", function () {
-  if (!document.fullscreenElement) {
+  if (!document.fullscreenElement && !exitFullScreenBtn.hidden) {
     document.body.classList.remove("fullscreen-reading");
 
-    fullScreenBtn.hidden = false;
     exitFullScreenBtn.hidden = true;
+    fullScreenBtn.hidden = false;
   }
 });
 
@@ -689,6 +687,11 @@ closePdfBtn.addEventListener("click", async function () {
   stopScrolling();
   stopVoice();
 
+  document.body.classList.remove("fullscreen-reading");
+
+  fullScreenBtn.hidden = false;
+  exitFullScreenBtn.hidden = true;
+
   if (document.fullscreenElement) {
     try {
       await document.exitFullscreen();
@@ -696,11 +699,6 @@ closePdfBtn.addEventListener("click", async function () {
       console.log(error);
     }
   }
-
-  document.body.classList.remove("fullscreen-reading");
-
-  fullScreenBtn.hidden = false;
-  exitFullScreenBtn.hidden = true;
 
   loadingVersion++;
 
@@ -729,7 +727,8 @@ closePdfBtn.addEventListener("click", async function () {
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js")
+    navigator.serviceWorker
+      .register("./service-worker.js")
       .then(function () {
         console.log("Offline support is ready.");
       })

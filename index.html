@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101827" />
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json" />
     <title>PDF Teleprompter</title>
     <link rel="stylesheet" href="style.css" />
     <script src="pdfjs/pdf.min.js"></script>
@@ -129,13 +129,14 @@
           <button id="fullScreenBtn" class="fullscreen-btn">
             ⛶ Full Screen Reading
           </button>
-
-          <button id="exitFullScreenBtn" class="exit-fullscreen-btn" hidden>
-            ✕ Exit Full Screen
-          </button>
         </div>
       </section>
     </main>
+
+    <!-- EXIT BUTTON IS NOW OUTSIDE THE HIDDEN FULLSCREEN ACTIONS -->
+    <button id="exitFullScreenBtn" class="exit-fullscreen-btn" hidden>
+      ✕ Exit Full Screen
+    </button>
 
     <div class="floating-controls" id="floatingControls">
       <button id="floatingStartBtn" class="floating-start">▶ Start</button>

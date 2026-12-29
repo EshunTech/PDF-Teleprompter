@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "pdf-teleprompter-v2";
+const CACHE_NAME = "pdf-teleprompter-v3";
 
 const APP_FILES = [
   "./",
@@ -53,30 +52,27 @@ self.addEventListener("fetch", function (event) {
 
   event.respondWith(
     caches.match(event.request).then(function (cachedResponse) {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
+      if (cachedResponse) return cachedResponse;
 
-      return fetch(event.request).then(function (networkResponse) {
-        if (
-          networkResponse &&
-          networkResponse.status === 200
-        ) {
-          const responseCopy = networkResponse.clone();
+      return fetch(event.request)
+        .then(function (networkResponse) {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseCopy = networkResponse.clone();
 
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(event.request, responseCopy);
-          });
-        }
+            caches.open(CACHE_NAME).then(function (cache) {
+              cache.put(event.request, responseCopy);
+            });
+          }
 
-        return networkResponse;
-      }).catch(function () {
-        if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
-        }
+          return networkResponse;
+        })
+        .catch(function () {
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html");
+          }
 
-        return Response.error();
-      });
+          return Response.error();
+        });
     })
   );
 });
